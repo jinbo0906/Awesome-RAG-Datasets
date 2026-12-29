@@ -3,7 +3,7 @@
 
 这是一个经过来源核对的检索增强生成（RAG）数据集与评测套件目录。[English](README.md)
 
-目录目前收录 **141 个数据集**和 **11 个评测套件**。每个条目记录任务、语料、证据标注、评测协议、适用场景、局限和来源链接。这是有选择的整理，不是整个领域的完整清单；审查状态和来源核对深度记录在各自的卡片中。
+目录目前收录 **142 个数据集**和 **11 个评测套件**。每个条目记录任务、语料、证据标注、评测协议、适用场景、局限和来源链接。这是有选择的整理，不是整个领域的完整清单；审查状态和来源核对深度记录在各自的卡片中。
 
 ## 寻找合适的 benchmark
 
@@ -28,7 +28,7 @@
 
 <a name="text-rag"></a>
 
-### Text RAG (76)
+### Text RAG (77)
 
 文本来源的证据检索、推理与有依据的回答。 [分类指南](guides/categories/text-rag.zh-CN.md) · [English](guides/categories/text-rag.md)。
 
@@ -95,6 +95,7 @@
 | [RAGCap-Bench](dataset-cards/text-rag/ragcap-bench.zh-CN.md) | `auxiliary` | answer |
 | [RAGTruth](dataset-cards/text-rag/ragtruth.zh-CN.md) | `auxiliary` | response_span |
 | [RAGuard](dataset-cards/text-rag/raguard.zh-CN.md) | `rag_native` | document, answer |
+| [Rasterquell DE XL](dataset-cards/text-rag/rasterquell-de-xl.zh-CN.md) | `rag_native` | page, answer |
 | [RealTime QA](dataset-cards/text-rag/realtimeqa.zh-CN.md) | `rag_convertible` | answer |
 | [RedQA (RARE)](dataset-cards/text-rag/redqa.zh-CN.md) | `rag_native` | chunk, answer |
 | [RGB](dataset-cards/text-rag/rgb.zh-CN.md) | `auxiliary` | answer |

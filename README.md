@@ -3,7 +3,7 @@
 
 A source-audited catalog of retrieval-augmented generation datasets and benchmark suites. [中文说明](README.zh-CN.md)
 
-This catalog currently contains **141 datasets** and **11 suites**. Each entry records its task, corpus, evidence labels, evaluation protocol, practical fit, limitations, and source links. This is curated coverage, not an exhaustive census; each card records its own review status and source-checking depth.
+This catalog currently contains **142 datasets** and **11 suites**. Each entry records its task, corpus, evidence labels, evaluation protocol, practical fit, limitations, and source links. This is curated coverage, not an exhaustive census; each card records its own review status and source-checking depth.
 
 ## Find a benchmark
 
@@ -28,7 +28,7 @@ Browse: [Text RAG](#text-rag) · [Multimodal RAG](#multimodal-rag) · [Graph RAG
 
 <a name="text-rag"></a>
 
-### Text RAG (76)
+### Text RAG (77)
 
 Text sources, evidence retrieval, reasoning and grounded answers. [Category guide](guides/categories/text-rag.md) · [中文指南](guides/categories/text-rag.zh-CN.md).
 
@@ -95,6 +95,7 @@ Text sources, evidence retrieval, reasoning and grounded answers. [Category guid
 | [RAGCap-Bench](dataset-cards/text-rag/ragcap-bench.md) | `auxiliary` | answer |
 | [RAGTruth](dataset-cards/text-rag/ragtruth.md) | `auxiliary` | response_span |
 | [RAGuard](dataset-cards/text-rag/raguard.md) | `rag_native` | document, answer |
+| [Rasterquell DE XL](dataset-cards/text-rag/rasterquell-de-xl.md) | `rag_native` | page, answer |
 | [RealTime QA](dataset-cards/text-rag/realtimeqa.md) | `rag_convertible` | answer |
 | [RedQA (RARE)](dataset-cards/text-rag/redqa.md) | `rag_native` | chunk, answer |
 | [RGB](dataset-cards/text-rag/rgb.md) | `auxiliary` | answer |

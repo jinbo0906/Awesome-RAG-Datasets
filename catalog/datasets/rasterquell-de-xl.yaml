@@ -1,0 +1,70 @@
+id: rasterquell-de-xl
+name: Rasterquell DE XL
+entity_type: dataset
+status: source_checked
+last_checked: '2026-12-27'
+summary: Question answering over German business records with role-based access, page citations and separate labels for insufficient evidence and denied access.
+classification:
+  rag_role: rag_native
+  primary_category: text_rag
+  tasks: [evidence_retrieval, multi_hop_qa, attribution]
+  modalities: [text]
+  domains: [enterprise]
+  languages: [de]
+data:
+  corpus: provided
+  queries: provided
+  answers: provided
+  description: >-
+    DASTA simulated transactions for a fictional company. In the public exercise, retrieve pages
+    visible to the assigned role and answer in German or explain why the question cannot be answered.
+    For example, one task asks for the net amount after a correction and requires both the invoice
+    and the correction. The reference search uses extracted page text.
+  size: >-
+    Version 1.0.0 pairs 10 public questions with 20 single-page PDFs from three orders across four
+    access roles. These PDFs are a subset of the XL archive of 100,000 current and 26 earlier PDF versions.
+  splits: >-
+    Use the Muster sample with the Auswerter questions and solutions. The publisher's separate
+    model comparison used 300 questions and 60 additional questions. Those sets are private.
+  format: PDF, JSONL, JSON
+ground_truth:
+  levels: [page, answer]
+  provenance: unknown
+  description: >-
+    Each question calls for an answer (antwort), a statement of insufficient evidence (luecke)
+    or a refusal based on access rights (gesperrt). Solutions give values, units and signed summands where applicable.
+    Eight questions require evidence, including one where a page establishes the limits of what is known.
+    The eight questions have 13 evidence groups in total. For each question, cite at least one
+    permitted page from each required group.
+    For one shipment, either the delivery note or the packing list suffices. The authors report
+    AI assistance without specifying who assigned each label.
+  alternatives: explicit
+evaluation:
+  official_metrics: [vollständige_suche_at_k, beleggruppen_at_k, mrr_at_k, eingereicht, sicht_eingehalten, status, sachwert, einheit, summanden, quellen, formal_bestanden, antwort_formal, luecke_formal, gesperrt_formal]
+  evaluator: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/auswerten.py'
+  protocol: >-
+    Apply role permissions before retrieval and keep solutions and examples out of the index.
+    Submit ranked pages, a sentence, structured fields and citations from the top k (5 in the examples).
+    Compare the first relevant rank with coverage of all required groups. A forbidden page anywhere
+    in the ranking or citations fails the case. Review the sentence separately for factual accuracy
+    and disclosure of restricted information.
+access:
+  official: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/releases/tag/v1.0.0'
+  data: 'https://huggingface.co/datasets/Dasta-GmbH/rasterquell-de-xl/tree/v1.0.0'
+  license: CC BY 4.0 (data and exercises), Apache-2.0 (evaluator code), OFL-1.1 (embedded Lato fonts)
+use:
+  best_for:
+    - Detecting missing evidence after a relevant first hit
+    - Distinguishing insufficient information from a role-based refusal
+  caveats:
+    - Ten public exercises are too few to rank models reliably.
+    - Expanding retrieval to the full XL archive requires rechecking access rules, evidence and unanswered questions.
+    - A correct structured value can accompany a false sentence and still pass the automatic checks.
+sources:
+  - {url: 'https://huggingface.co/datasets/Dasta-GmbH/rasterquell-de-xl/blob/v1.0.0/README.md', type: dataset_card, fields: [name, classification.domains, classification.languages, data.corpus, data.size, data.description, data.splits, access.data, access.license], checked_on: '2026-12-27'}
+  - {url: 'https://www.dasta-gmbh.de/en/insights/rag-benchmark/', type: official, fields: [data.splits, access.official], checked_on: '2026-12-27'}
+  - {url: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/README.md', type: repository, fields: [summary, classification.rag_role, classification.primary_category, classification.modalities, data.queries, data.answers, data.size, ground_truth.provenance, ground_truth.description, evaluation.protocol, use.best_for, use.caveats], checked_on: '2026-12-27'}
+  - {url: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/pruefung/loesungen.jsonl', type: repository, fields: [classification.tasks, data.description, ground_truth.levels, ground_truth.description, ground_truth.alternatives, use.best_for], checked_on: '2026-12-27'}
+  - {url: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/eingabe/Auftrag.md', type: repository, fields: [summary, classification.tasks, data.description, ground_truth.description, evaluation.protocol, use.best_for], checked_on: '2026-12-27'}
+  - {url: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/FORMATE.md', type: repository, fields: [summary, data.format, ground_truth.levels, ground_truth.description, ground_truth.alternatives, evaluation.official_metrics, evaluation.protocol, use.caveats], checked_on: '2026-12-27'}
+  - {url: 'https://github.com/DASTA-GmbH/rasterquell-de-xl/blob/v1.0.0/auswerter/auswerten.py', type: repository, fields: [evaluation.evaluator, evaluation.official_metrics, evaluation.protocol], checked_on: '2026-12-27'}
