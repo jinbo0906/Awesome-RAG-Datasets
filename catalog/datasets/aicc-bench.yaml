@@ -1,0 +1,31 @@
+id: aicc-bench
+name: AICC Bench
+entity_type: dataset
+status: source_checked
+last_checked: '2026-12-30'
+summary: Full-duplex speech benchmark that tests when an assistant needs a new text search and whether the caller hears a correct answer in time.
+classification: {rag_role: rag_native, primary_category: multimodal_rag, tasks: [conversational_qa, evidence_retrieval, retrieval_routing], modalities: [audio, text], domains: [web, software_documentation], languages: [en]}
+data:
+  corpus: external
+  queries: provided
+  answers: provided
+  description: Scripted calls pair synthesized English caller audio with MS MARCO web questions and questions about versioned software documentation. The release includes schedules, reference templates and scripts to reconstruct source-dependent fields.
+  size: 1,092 evaluation calls across 160 timing calibration calls and 932 held-out calls. The held-out split contains 1,610 knowledge questions.
+ground_truth:
+  levels: [span, answer]
+  provenance: mixed
+  description: Citation spans identify support for required facts. Whether a follow-up needs a search depends on which supporting passages the assistant has already received. Answer keys include markers that require the original sources for exact reconstruction.
+  alternatives: not_documented
+evaluation:
+  official_metrics: [search decision F1, correct spoken answers by deadline]
+  protocol: Use fixed playback on the held-out calls for the primary comparison. Preserve the order of retrieved passages and caller turns. Score the search decision and the answer heard by each deadline separately. Report response-contingent playback separately.
+  evaluator: 'https://huggingface.co/datasets/sungguk/aicc-bench/tree/main/scripts'
+access: {official: 'https://sunggukcha.github.io/aicc-bench/', paper: 'https://arxiv.org/abs/2612.30293', data: 'https://huggingface.co/datasets/sungguk/aicc-bench', license: 'AICC Bench Non-Commercial Research License 1.0 + No Claude Exclusion'}
+use:
+  best_for: [Testing whether earlier evidence makes a new search unnecessary, Measuring spoken answer delivery under time constraints]
+  caveats: [Rebuilding search pools and exact keys requires external source snapshots, Scripted synthetic calls cannot measure real caller satisfaction]
+sources:
+  - {url: 'https://huggingface.co/datasets/sungguk/aicc-bench', type: dataset_card, fields: [summary, classification, data.description, data.size, data.corpus, data.queries, data.answers, ground_truth.description, ground_truth.levels, evaluation.protocol, use.caveats], checked_on: '2026-12-30'}
+  - {url: 'https://arxiv.org/abs/2612.30293', type: paper, fields: [summary, evaluation.official_metrics, evaluation.protocol, ground_truth.description, use.best_for], checked_on: '2026-12-30'}
+  - {url: 'https://huggingface.co/datasets/sungguk/aicc-bench/tree/main/scripts', type: repository, fields: [evaluation.evaluator, data.size, evaluation.protocol], checked_on: '2026-12-30'}
+  - {url: 'https://huggingface.co/datasets/sungguk/aicc-bench/blob/main/LICENSE', type: official, fields: [access.license], checked_on: '2026-12-30'}

@@ -3,7 +3,7 @@
 
 A source-audited catalog of retrieval-augmented generation datasets and benchmark suites. [中文说明](README.zh-CN.md)
 
-This catalog currently contains **142 datasets** and **11 suites**. Each entry records its task, corpus, evidence labels, evaluation protocol, practical fit, limitations, and source links. This is curated coverage, not an exhaustive census; each card records its own review status and source-checking depth.
+This catalog currently contains **143 datasets** and **11 suites**. Each entry records its task, corpus, evidence labels, evaluation protocol, practical fit, limitations, and source links. This is curated coverage, not an exhaustive census; each card records its own review status and source-checking depth.
 
 ## Find a benchmark
 
@@ -114,13 +114,14 @@ Text sources, evidence retrieval, reasoning and grounded answers. [Category guid
 
 <a name="multimodal-rag"></a>
 
-### Multimodal RAG (38)
+### Multimodal RAG (39)
 
 Visual documents, images, video and audio evidence. [Category guide](guides/categories/multimodal-rag.md) · [中文指南](guides/categories/multimodal-rag.zh-CN.md).
 
 | Dataset | Role | Gold annotation levels |
 |---|---|---|
 | [A-OKVQA](dataset-cards/multimodal-rag/a-okvqa.md) | `rag_convertible` | answer |
+| [AICC Bench](dataset-cards/multimodal-rag/aicc-bench.md) | `rag_native` | span, answer |
 | [ArXivQA](dataset-cards/multimodal-rag/arxivqa.md) | `rag_convertible` | answer |
 | [CASTELLA](dataset-cards/multimodal-rag/castella.md) | `auxiliary` | time_interval |
 | [CFVBench](dataset-cards/multimodal-rag/cfvbench.md) | `rag_native` | document, answer |
