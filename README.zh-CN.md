@@ -3,7 +3,7 @@
 
 这是一个经过来源核对的检索增强生成（RAG）数据集与评测套件目录。[English](README.md)
 
-目录目前收录 **142 个数据集**和 **11 个评测套件**。每个条目记录任务、语料、证据标注、评测协议、适用场景、局限和来源链接。这是有选择的整理，不是整个领域的完整清单；审查状态和来源核对深度记录在各自的卡片中。
+目录目前收录 **143 个数据集**和 **11 个评测套件**。每个条目记录任务、语料、证据标注、评测协议、适用场景、局限和来源链接。这是有选择的整理，不是整个领域的完整清单；审查状态和来源核对深度记录在各自的卡片中。
 
 ## 寻找合适的 benchmark
 
@@ -114,13 +114,14 @@
 
 <a name="multimodal-rag"></a>
 
-### Multimodal RAG (38)
+### Multimodal RAG (39)
 
 视觉文档、图像、视频与音频证据。 [分类指南](guides/categories/multimodal-rag.zh-CN.md) · [English](guides/categories/multimodal-rag.md)。
 
 | 数据集 | RAG 角色 | 已发布的真值标注层级 |
 |---|---|---|
 | [A-OKVQA](dataset-cards/multimodal-rag/a-okvqa.zh-CN.md) | `rag_convertible` | answer |
+| [AICC Bench](dataset-cards/multimodal-rag/aicc-bench.zh-CN.md) | `rag_native` | span, answer |
 | [ArXivQA](dataset-cards/multimodal-rag/arxivqa.zh-CN.md) | `rag_convertible` | answer |
 | [CASTELLA](dataset-cards/multimodal-rag/castella.zh-CN.md) | `auxiliary` | time_interval |
 | [CFVBench](dataset-cards/multimodal-rag/cfvbench.zh-CN.md) | `rag_native` | document, answer |
